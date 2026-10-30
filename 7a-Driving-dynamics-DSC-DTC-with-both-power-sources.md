@@ -37,6 +37,7 @@ Traction control and yaw control each have a torque stage and a brake stage. Val
 - **The brake traction aid acts only on a one-wheel spin** and only up to 72 km/h (DTC: 43 km/h). It helps you pull away and leaves a clean power slide alone.
 - **Oversteer brakes a front wheel, understeer the inside rear wheel.** Cutting torque on understeer just feels like a dead pedal in a rear-driven car.
 - The model that predicts the intended yaw is capped at 9.5 m/s² lateral acceleration instead of the game's 12, about what a heavy wagon on road tyres can really do, so real oversteer is not under-reported.
+- **With rear-axle steering** the intended yaw also accounts for the rear wheel angle, so DSC sees neither false oversteer nor false understeer; in a confirmed slide it falls back to the stock reference ([chapter 8b](8b-Chassis-active-rear-axle-steering)).
 
 DSC OFF switches traction and yaw control off; ABS stays on in all three steps. The xAllrad models use an AWD traction part with slightly higher thresholds (9 / 10 % trim, 14 % brake), because four driven wheels slip less for the same force.
 
@@ -63,7 +64,7 @@ In an AI city drive on West Coast USA the old raw flag was on for 1.7 % of the d
 - The DSC step also sets the rear diff lock (part b), and launch control arms itself automatically only in SPORT with DTC or DSC OFF ([chapter 5a](5a-Launch-control-arming-and-the-preload)).
 - No sliders. Modders find the calibration in the "DSC Stability Control", "DSC Traction Control" and "DSC / DTC Drive Modes" parts (all ActiveHybrid). Retune the slip threshold first, then the torque floor, then the gains, the brake stage last and always with a gap above. Careful: the part says `yawAVThreshold`, the drive modes `yawAvThreshold`, and unknown keys are dropped silently.
 
-**Known limits:** DSC does not take a trailer into account, and xAllrad models in 2WD keep the AWD traction values, so traction control acts a little later.
+**Known limits:** without a tow hitch part DSC does not take a trailer into account; with one, the trailer stability function adds sway damping and corner pre-braking (chapter 9c). xAllrad models in 2WD keep the AWD traction values, so traction control acts a little later.
 
 ### What changed during development
 

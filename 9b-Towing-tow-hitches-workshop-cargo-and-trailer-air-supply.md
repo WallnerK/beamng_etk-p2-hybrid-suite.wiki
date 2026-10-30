@@ -20,11 +20,11 @@ A plug-in wagon is a natural tow car, and the real one offers a detachable ball 
 
 The EU hitch matches the stock part exactly in geometry and stiffness. Empty its "Tow Ball (empty = removed)" sub-slot and the ball is off. The HD receiver really is stronger. The car-side coupler strength decides when a trailer tears off, and it is 50 % higher here. The body mounts more than double in beam strength (283000 → 650000) and get extra load paths into the rear sill and floor cross member, so the body does not give way before the coupler. Heavier nodes keep the physics as stable as stock. The pintle eye sits 0.11 m above the ball because stock pintle tongues carry their eye that much higher; otherwise the trailer nose would hang about 0.25 m low. There is no pintle-hook model in the shared assets, so a shackle stands in for it. Since round 2 the ball and the pintle eye double as air couplings.
 
-Couple with `L` or the interaction icon. Only the 35d Performance xAllrad ships with a hitch (HD, 2" riser). The ratings are recommendations: the physics will pull more until something breaks, and the heavy-load tests from the design plan are still open.
+Couple with `L` or the interaction icon. Two models ship with a hitch: the 35d Performance xAllrad (HD, 2" riser) and, since 1.1.0, the 35d Perf. xAllrad Hauling (HD ball + pintle, with the air compressor in the boot and the rear-axle steering). Both hitches carry the trailer stability function (chapter 9c). The ratings are recommendations: the physics will pull more until something breaks, and the heavy-load tests from the design plan are still open.
 
 ### Workshop cargo
 
-I wanted a compressor or a hydraulic pump as optional boot load. The stock trunk-load slot holds one item, so "ETK 854 Workshop Cargo (Compressor / Hydraulics / Tools)" opens three slots: the air compressor (60 kg, 30-90), a hydraulic power unit (120 kg, 60-180) and a toolbox (40 kg, 10-60), 220 kg in total. Masses are set under Tuning > Cargo, and you remove an item by emptying its slot. These are real masses on real nodes, bolted down harder than the stock cargo straps, and they only tear loose in a heavy crash. The meshes are stand-ins from the shared assets. The hydraulic unit overlaps the stock N2O bottle visually. No public configuration has it fitted.
+I wanted a compressor or a hydraulic pump as optional boot load. The stock trunk-load slot holds one item, so "ETK 854 Workshop Cargo (Compressor / Hydraulics / Tools)" opens three slots: the air compressor (60 kg, 30-90), a hydraulic power unit (120 kg, 60-180) and a toolbox (40 kg, 10-60), 220 kg in total. Masses are set under Tuning > Cargo, and you remove an item by emptying its slot. These are real masses on real nodes, bolted down harder than the stock cargo straps, and they only tear loose in a heavy crash. The meshes are stand-ins from the shared assets. The hydraulic unit overlaps the stock N2O bottle visually. Only the Hauling model has it fitted, with the air compressor alone.
 
 ### Trailer air supply
 
@@ -62,4 +62,4 @@ One air-braked trailer at a time. Every stock air-braked trailer couples at the 
 
 ---
 
-[← 9a. Towing: self-leveling, trailer mode and trailer braking](9a-Towing-self-leveling-trailer-mode-and-trailer-braking) · [10a. Cooling: the uprated package and its PWM fan →](10a-Cooling-the-uprated-package-and-its-PWM-fan)
+[← 9a. Towing: self-leveling, trailer mode and trailer braking](9a-Towing-self-leveling-trailer-mode-and-trailer-braking) · [9c. Towing: trailer stability →](9c-Towing-trailer-stability)

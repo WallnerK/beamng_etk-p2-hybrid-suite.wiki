@@ -57,7 +57,7 @@ A row of chips covers systems that are not always relevant. A chip appears only 
 | Program | shift program, engaged gear, recommendation, e.g. "SPORT+ · S3▲4" |
 | AWD / 2WD | xAllrad drive mode |
 | LSD nn% | rear diff lock (blue 60, amber 80, red 100 %); dot = slip hold |
-| TRAILER | trailer mode, or TRL RAISE / LOWER / MAX / FAULT |
+| TRAILER | trailer mode, or TRL RAISE / LOWER / MAX / FAULT; TSA while the trailer stability function acts (amber in stage 1 and K1, red with the DSC lamp), TSA FAULT (chapter 9c) |
 | AIR x.x | trailer air reservoir in bar; dot = compressor; amber outline = protection valve shut (opens at 6.0 bar); AIR LOW / TRL BRK = trailer spring brakes cannot release / still applied |
 | ICE | CRANK / SYNC / ENGAGE light blue, BLEND / ON amber, IDLE during the decoupled run-on, OFF grey |
 | FAN n | cooling fan stage 1-3 |
@@ -80,7 +80,7 @@ In the hybrid band the engine start depends on sustained demand (a load integral
 
 *The Actions app: every hybrid function at a click*
 
-More than 20 functions, and gamepad players have no buttons left. The Actions app puts all of them one click away: DRIVE (COMFORT / ECO PRO / SPORT), EV (AUTO / MAX / BATTERY CONTROL), SOC (target charge in 5 % steps), RECUP (from OFF = sailing allowed to HIGH = one-pedal), DSC (DSC / DTC / OFF), GEARBOX (ECO / COMF / SPORT / MAN plus LAUNCH) and CHASSIS (AWD / 2WD, TRAILER, COMPR).
+More than 20 functions, and gamepad players have no buttons left. The Actions app puts all of them one click away: DRIVE (COMFORT / ECO PRO / SPORT), EV (AUTO / MAX / BATTERY CONTROL), SOC (target charge in 5 % steps), RECUP (from OFF = sailing allowed to HIGH = one-pedal), DSC (DSC / DTC / OFF), GEARBOX (ECO / COMF / SPORT / MAN plus LAUNCH) and CHASSIS (AWD / 2WD, TRAILER, COMPR). Since 1.1.0 two more rows: R-STEER (OFF / ON + DSC / ON NO DSC, only with the rear-axle steering part, [chapter 8b](8b-Chassis-active-rear-axle-steering)) and DISPLAY (cluster view, centre-screen view, MENU for the control panel, [chapter 11b](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls)).
 
 The app keeps no state of its own; the highlight only mirrors the car. The VCU changes modes by itself (a reset returns to COMFORT / AUTO EV / MED, a low battery ends MAX EV, SPORT re-arms DTC), so a local copy would lie. Buttons for optional hardware appear only when it is fitted, and with a non-hybrid vehicle in focus the app dims and ignores clicks. The LAUNCH cell follows launch control: LC ARMED, LC PRELOAD, LC READY, LC GO, or LC GUARD when the brake-throttle guard acts without a launch.
 
@@ -98,6 +98,7 @@ The app keeps no state of its own; the highlight only mirrors the car. The VCU c
 - **Round 2:** AIR chip and COMPR button; LAUNCH shows PRELOAD and GUARD.
 - **Round 3:** ECO PRO ruler and LSD chip.
 - **v1.0.0:** the power readings no longer lag at high frame rates ([chapter 12b](12b-Under-the-hood-data-interface-robustness-and-testing)); all texts English, a developer button removed.
+- **1.1.0:** rows R-STEER and DISPLAY in the Actions app; the trailer chip shows TSA.
 
 ![HUD showing HYBRID BOOST with both power rings full](https://raw.githubusercontent.com/WallnerK/beamng_etk-p2-hybrid-suite/main/docs/images/hud-hybrid-boost.jpg)
 
@@ -113,4 +114,4 @@ The app keeps no state of its own; the highlight only mirrors the car. The VCU c
 
 ---
 
-[← 10b. Cooling: Performance models and the Performance cooling package](10b-Cooling-Performance-models-and-the-Performance-cooling-package) · [11b. Cockpit: instrument cluster, centre screen and controls →](11b-Cockpit-instrument-cluster-centre-screen-and-controls)
+[← 10b. Cooling: Performance models and the Performance cooling package](10b-Cooling-Performance-models-and-the-Performance-cooling-package) · [11b. Cockpit: instrument cluster, centre screen, display views, control panel and controls →](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls)

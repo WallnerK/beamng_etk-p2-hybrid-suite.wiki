@@ -79,7 +79,7 @@ In COMFORT a high index lowers the kick point, quickens the start and blocks sai
 
 ### Using and tuning it
 
-`Alt+1` / `Alt+2` / `Alt+3` select COMFORT / ECO PRO / SPORT, `Alt+5` / `Alt+4` / `Alt+B` select AUTO EV / MAX EV / BATTERY CONTROL, `Alt+F` and `Alt+E` cycle the two axes and `Alt+M` cycles the presets. The Actions app has DRIVE and EV rows (all keys: [chapter 11b](11b-Cockpit-instrument-cluster-centre-screen-and-controls)). Tuning > Hybrid System > Hybrid Strategy: "EV Pedal Zone COMFORT" (30-65 %, default 45 %) and "EV Pedal Zone ECO PRO" (40-85 %, default 80 %). Larger means electric for longer but less torque per unit of pedal; in ECO PRO the plateau and kick point follow. If you saved ECO PRO's zone in v0.9.1, set it back to 80 %.
+`Alt+1` / `Alt+2` / `Alt+3` select COMFORT / ECO PRO / SPORT, `Alt+5` / `Alt+4` / `Alt+B` select AUTO EV / MAX EV / BATTERY CONTROL, `Alt+F` and `Alt+E` cycle the two axes and `Alt+M` cycles the presets. The Actions app has DRIVE and EV rows (all keys: [chapter 11b](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls)). Tuning > Hybrid System > Hybrid Strategy: "EV Pedal Zone COMFORT" (30-65 %, default 45 %) and "EV Pedal Zone ECO PRO" (40-85 %, default 80 %). Larger means electric for longer but less torque per unit of pedal; in ECO PRO the plateau and kick point follow. If you saved ECO PRO's zone in v0.9.1, set it back to 80 %.
 
 ### What changed during development
 

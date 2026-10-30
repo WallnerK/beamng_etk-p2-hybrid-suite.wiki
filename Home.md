@@ -1,6 +1,6 @@
 # ETK 854 ActiveHybrid: technical deep dive
 
-Version 1.0.0 for BeamNG.drive 0.39.4: how every system of the mod works, why it was built that way, and what was measured.
+Version 1.1.0 for BeamNG.drive 0.40.3: how every system of the mod works, why it was built that way, and what was measured. New in 1.1.0: active rear-axle steering (chapter 8b), trailer stability (chapter 9c) and switchable cockpit displays with a control panel on the centre screen (chapter 11b).
 
 ## Chapters
 
@@ -19,13 +19,15 @@ Version 1.0.0 for BeamNG.drive 0.39.4: how every system of the mod works, why it
 - [6b. 8HP-style shift program: shift quality, kickdown and the hybrid in the loop](6b-8HP-style-shift-program-shift-quality-kickdown-and-the-hybrid-in-the-loop)
 - [7a. Driving dynamics: DSC / DTC with both power sources](7a-Driving-dynamics-DSC-DTC-with-both-power-sources)
 - [7b. Driving dynamics: limited-slip differential and xAllrad](7b-Driving-dynamics-limited-slip-differential-and-xAllrad)
-- [8. Chassis: adaptive dampers, springs and steering](8-Chassis-adaptive-dampers-springs-and-steering)
+- [8a. Chassis: adaptive dampers, springs and steering](8a-Chassis-adaptive-dampers-springs-and-steering)
+- [8b. Chassis: active rear-axle steering](8b-Chassis-active-rear-axle-steering)
 - [9a. Towing: self-leveling, trailer mode and trailer braking](9a-Towing-self-leveling-trailer-mode-and-trailer-braking)
 - [9b. Towing: tow hitches, workshop cargo and trailer air supply](9b-Towing-tow-hitches-workshop-cargo-and-trailer-air-supply)
+- [9c. Towing: trailer stability](9c-Towing-trailer-stability)
 - [10a. Cooling: the uprated package and its PWM fan](10a-Cooling-the-uprated-package-and-its-PWM-fan)
 - [10b. Cooling: Performance models and the Performance cooling package](10b-Cooling-Performance-models-and-the-Performance-cooling-package)
 - [11a. Cockpit: HUD and Actions app](11a-Cockpit-HUD-and-Actions-app)
-- [11b. Cockpit: instrument cluster, centre screen and controls](11b-Cockpit-instrument-cluster-centre-screen-and-controls)
+- [11b. Cockpit: instrument cluster, centre screen, display views, control panel and controls](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls)
 - [12a. Under the hood: tuning reference](12a-Under-the-hood-tuning-reference)
 - [12b. Under the hood: data interface, robustness and testing](12b-Under-the-hood-data-interface-robustness-and-testing)
 

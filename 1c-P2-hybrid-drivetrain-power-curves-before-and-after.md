@@ -8,7 +8,7 @@ This is what the hybrid does to each engine, compared with the stock ETK 800 eng
 
 ### The line-up
 
-All five calibrations at e-boost stage 0. The flat tops are the system torque cap at work: 680 Nm on the 40e and the 35d, 820 Nm on the 40e Performance and 950 Nm on the 35d Performance. The 30e tops out at 627 Nm, below its cap. The curves peak at 271, 302, 498, 313 and 450 kW. That is a few kW below the nominal sums in the line-up table (303 and 452 kW for the 40e and the 35d Performance), because engine and e-machine reach their peaks at different revs.
+All five calibrations at e-boost stage 0. The flat tops are the system torque cap at work: 680 Nm on the 40e and the 35d, 820 Nm on the 40e Performance and 950 Nm on the 35d Performance. The 30e tops out at 627 Nm, below its cap. The curves peak at 271, 302, 498, 313 and 450 kW. That is a few kW below the nominal sums in the line-up table (303 and 452 kW for the 40e and the 35d Performance), because engine and e-machine reach their peaks at different revs. The three models new in 1.1.0 use the Performance calibrations unchanged: the 40e Perf. xAllrad Rear Steer has the 40e Performance curve, the 35d Perf. xAllrad Rear Steer and the 35d Perf. xAllrad Hauling have the 35d Performance curve. Ten public models in total.
 
 ### What the e-machine does to each engine
 

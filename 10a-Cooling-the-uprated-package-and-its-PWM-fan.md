@@ -91,4 +91,4 @@ Every threshold is a jbeam key in the radiator part's cooling controller block (
 
 ---
 
-[← 9b. Towing: tow hitches, workshop cargo and trailer air supply](9b-Towing-tow-hitches-workshop-cargo-and-trailer-air-supply) · [10b. Cooling: Performance models and the Performance cooling package →](10b-Cooling-Performance-models-and-the-Performance-cooling-package)
+[← 9c. Towing: trailer stability](9c-Towing-trailer-stability) · [10b. Cooling: Performance models and the Performance cooling package →](10b-Cooling-Performance-models-and-the-Performance-cooling-package)

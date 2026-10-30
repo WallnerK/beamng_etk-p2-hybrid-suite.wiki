@@ -89,4 +89,4 @@ With launch control the xAllrad cars reach 100 km/h in 3.1 s (40e Performance) a
 
 ---
 
-[← 7a. Driving dynamics: DSC / DTC with both power sources](7a-Driving-dynamics-DSC-DTC-with-both-power-sources) · [8. Chassis: adaptive dampers, springs and steering →](8-Chassis-adaptive-dampers-springs-and-steering)
+[← 7a. Driving dynamics: DSC / DTC with both power sources](7a-Driving-dynamics-DSC-DTC-with-both-power-sources) · [8a. Chassis: adaptive dampers, springs and steering →](8a-Chassis-adaptive-dampers-springs-and-steering)

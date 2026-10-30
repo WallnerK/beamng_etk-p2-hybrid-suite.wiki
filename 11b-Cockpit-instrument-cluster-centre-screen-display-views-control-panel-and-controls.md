@@ -1,6 +1,6 @@
-# 11b. Cockpit: instrument cluster, centre screen and controls
+# 11b. Cockpit: instrument cluster, centre screen, display views, control panel and controls
 
-In the interior camera the ETK's own cluster has become a hybrid cluster. With the engine off, the rev needle rests on READY. Between the dials: Driving Experience, EV mode, battery, EV range, phase and a tiny energy-flow glyph. Inside the rev counter: a power meter, the engaged gear and status chips. Along the bottom: an on-board computer. The centre screen swaps its map for an energy-flow page.
+In the interior camera the ETK's own cluster has become a hybrid cluster. With the engine off, the rev needle rests on READY. Between the dials: Driving Experience, EV mode, battery, EV range, phase and a tiny energy-flow glyph. Inside the rev counter: a power meter, the engaged gear and status chips. Along the bottom: an on-board computer. The centre screen swaps its map for an energy-flow page. Since 1.1.0 both screens have switchable views, and the centre screen doubles as a clickable control panel.
 
 ![Hybrid instrument cluster in the cockpit](https://raw.githubusercontent.com/WallnerK/beamng_etk-p2-hybrid-suite/main/docs/images/cluster-overview.jpg)
 
@@ -50,7 +50,42 @@ Tank contents, fuel range, instantaneous consumption ("EV" in blue with the engi
 
 *Energy flow on the centre screen with the xAllrad front axle and a 15-minute energy history*
 
-A top view of engine, K0, e-machine, gearbox, propshaft, rear diff, tank and battery with moving flows; on the xAllrad models the front axle lights up whenever it carries more than 5 Nm. Beside it sit the phase, battery, EV range and ENGINE / E-MOTOR / SYSTEM power; below it, a 15-minute energy history in 30-second bars with EV SHARE, AVG ELECTRIC and AVG FUEL. An empty slot brings the stock map back.
+A top view of engine, K0, e-machine, gearbox, propshaft, rear diff, tank and battery with moving flows; on the xAllrad models the front axle lights up whenever it carries more than 5 Nm. Beside it sit the phase, battery, EV range and ENGINE / E-MOTOR / SYSTEM power; below it, a 15-minute energy history in 30-second bars with EV SHARE, AVG ELECTRIC and AVG FUEL. An empty slot brings the stock screen back; the game's map is also available as a view of the mod's own page (below).
+
+### Display views
+
+Since 1.1.0 both screens have views of their own:
+
+| Screen | Views | Switch |
+|---|---|---|
+| Centre screen | **ENERGY** (the energy-flow page above; it switches to the trailer page by itself, chapter 9c), **MAP** (the game's own navigation map, restyled to the page), **TRAILER** (the trailer page pinned; offered only on cars with the trailer stability function), plus the **MENU** overlay, the control panel | `Alt+V`, panel tab DISPLAY, Actions app |
+| Instrument cluster | **HYBRID** (the layout described above, unchanged), **EFFICIENCY** (EV range and consumption first, a larger ECO caret, accent teal), **SPORT** (large gear with shift hint, shift program, system power with the engine / e-machine split and a peak hold, accent red), **MINIMAL** (gear, charge, EV range, clock and warnings only); **AUTO** follows the Driving Experience: COMFORT → HYBRID, ECO PRO → EFFICIENCY, SPORT → SPORT | `Alt+C`, panel tab DISPLAY, Actions app |
+
+The defaults are ENERGY and AUTO, and both choices survive R and a vehicle reload. The views only switch groups of elements on and off, with no animation, so the rule that keeps the vehicle screens from freezing still holds.
+
+### Control panel on the centre screen
+
+More than 20 functions sit in the Actions app, and in the interior camera that app is out of sight. So the centre screen doubles as a touch panel with everything the app offers, plus three extras the app does not have (shift program AUTO, trailer mode AUTO and the trip reset).
+
+| Tab | Rows |
+|---|---|
+| DRIVE | Driving mode COMFORT / ECO PRO / SPORT · recuperation OFF / LOW / MED / HIGH · gearbox program AUTO / ECO / COMF / SPORT / MAN · launch control |
+| EV | EV mode AUTO EV / MAX EV / BATTERY · battery target −5 / +5 % |
+| CHASSIS | DSC / DTC / OFF · xAllrad AWD / 2WD (xAllrad models) · rear-axle steering OFF / ON + DSC / ON - DSC (with the part) |
+| TRAILER | trailer mode AUTO / ON / OFF · air compressor ON / OFF (with the compressor) |
+| DISPLAY | centre screen ENERGY / MAP / TRAILER · cluster AUTO / HYBRID / EFFIC. / SPORT / MINIMAL · trip computer RESET |
+
+Rows for hardware the car does not have are not shown. Every button calls the same function as the Actions app, and every highlight comes from the car's own channels; the panel stores no vehicle mode of its own.
+
+**How a click reaches the car.** BeamNG cannot pass mouse events into a vehicle screen, and no stock screen has buttons. What the game does have are clickable zones in the cockpit, the way hazard lights and ignition work. The panel puts 26 of them over the glass, one per slot of a fixed grid (CLOSE, five tabs, 4 × 5 tiles). A click sends the camera ray to the car, the car intersects it with the screen plane (from three dashboard nodes) and tests it against the layout it computed itself. The page only draws, so what you see and what you hit can never disagree. In game, aimed and hit points were within 3 page pixels (for example 256 / 128 → 253.2 / 126.8 at 2560 × 1440), and every button did the right thing. The glass is tilted, so the tab zones are 33 px high with 10 px gaps; offline, none of 205,540 test clicks from 21 head positions up to ±10 cm away hit a different button than the one that lit up.
+
+**Without the mouse.** A rotary-controller scheme works the same panel from the keyboard or a gamepad binding: `Alt+H` opens and closes it, `Alt+,` / `Alt+.` rotate, `Alt+J` presses, `Alt+Backspace` goes back (a middle click on the screen does too). The panel closes after 30 s without input and when the ignition goes off, and it keeps working while the game is paused. The Actions app gets a DISPLAY row with CLUSTER, CENTRE and MENU.
+
+### When a screen stops drawing: the web-view watchdog
+
+After the vehicle selector's "replace vehicle", BeamNG 0.39.4 often stopped drawing the mod's two screen pages about 0.6 s after creating them: the script and the data kept running, but no new frame came, and the texture kept its first picture (charge "--"). Stock screens, `Ctrl+R` and a fresh game start were not affected, and reloading the page in the same view fixed it.
+
+Both pages now load a small watchdog. If data arrives but no frame is drawn in two windows of 700 ms in a row, it reloads the page. The cluster's one-time setup (units, mode) is carried across the reload, and there are at most three reloads per minute. In game every frozen page was live again after about 2.1 s, each with a single reload; `Ctrl+R` and an 8-s pause caused no reload.
 
 ### Keys, radial menu, messages
 
@@ -70,8 +105,13 @@ None of the shortcuts clashes with a base-game key while driving. To change them
 | Alt+T | trailer mode |
 | Alt+W | xAllrad AWD / 2WD |
 | Ctrl+Q (game) | DSC, DTC, DSC OFF |
+| Alt+H | control panel on the centre screen open / close |
+| Alt+, / Alt+. | control panel: rotate left / right (opens it when closed) |
+| Alt+J / Alt+Backspace | control panel: press / back |
+| Alt+V | centre-screen view ENERGY / MAP / TRAILER |
+| Alt+C | cluster view AUTO / HYBRID / EFFICIENCY / SPORT / MINIMAL |
 
-Available but unbound by default: each preset on its own, xAllrad AWD and 2WD.
+Available but unbound by default: each preset on its own, xAllrad AWD and 2WD. The rear-axle steering selector has no key; it lives in the Actions app and on the control panel.
 
 The radial menu (`E`) holds the DSC modes under Vehicle Features and, on the two xAllrad configs, "xAllrad: AWD" (orange) or "xAllrad: 2WD". The game's powertrain controls show the DSC button blue, red or grey, blinking only during real interventions.
 
@@ -84,6 +124,7 @@ Every change is confirmed in the message area, e.g. "ETK 854 recuperation: OFF (
 - **Round 2:** on-board computer, because the hybrid cluster page had replaced the stock average consumption.
 - **Round 3:** ECO caret.
 - **v1.0.0:** seven input actions that did nothing in v0.9.1 now work, among them Alt+PgUp/PgDn, Alt+G, Alt+T and Alt+W. BeamNG only enables vehicle actions that the car's parts list as enabled ([chapter 12b](12b-Under-the-hood-data-interface-robustness-and-testing)).
+- **1.1.0:** display views, the control panel with its keys, and the web-view watchdog. The panel first had one big click zone over the whole glass, which lit up the whole screen on hover; I wanted one zone per button, hence the fixed grid of 26.
 
 **Known limits:**
 
@@ -91,6 +132,8 @@ Every change is confirmed in the message area, e.g. "ETK 854 recuperation: OFF (
 - The layout stays after switching vehicles, and every ActiveHybrid spawn (also a second or AI car) loads it again.
 - Two cluster chips only, no LSD chip there; the ECO caret is small.
 - The centre screen draws six cylinders on the 30e, shows the PC clock and forgets its history.
+- The click zones only work with the mouse cursor visible, and a UI app lying over the screen blocks them. Hovering lights up the zone in green, also over empty slots and value fields, where a click does nothing.
+- After a watchdog reload the MAP view shows no road network until `Ctrl+R`.
 - The fuel trip average and trip distance reset from the console only; the electric average is a rolling value and does not reset.
 
 ---

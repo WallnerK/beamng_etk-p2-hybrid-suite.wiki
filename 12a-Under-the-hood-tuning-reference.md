@@ -23,6 +23,17 @@ Every slider starts at the value the car was developed and tested with. Where a 
 | Launch Control: E-Machine as Load (0 = Off, 1 = On, 2 = Gasoline Only) | 1 | 1 = engine at full load against the brakes while the e-machine absorbs the surplus as a generator, so boost builds; 2 = generator load on petrol engines only; 0 = engine throttled to the holding limit |
 | Startup Drive Mode (0 = xAllrad AWD, 1 = 2WD Rear) | 0 | xAllrad configs only; switch in game with `Alt+W` |
 
+**Chassis > Rear-Axle Steering** (only with the rear-axle steering part, [chapter 8b](8b-Chassis-active-rear-axle-steering)):
+
+| Slider | Default (range) | What it does |
+|---|---|---|
+| Active Rear-Axle Steering (default at spawn) | 1 (0/1) | Mode at spawn: 1 = on, 0 = OFF (rear wheels straight). Switch in game with the R-STEER row |
+| Max. Rear Steering Angle | 3.0° (1.0-3.0°) | Largest opposite-direction angle at low speed and full lock; 3.0° makes the turning circle about 0.6 m smaller. Trailer mode is limited to 1.0° |
+| Same-Direction Steering at Speed | 100 % (0-150 %) | Scales the same-direction steering above about 60 km/h (40 km/h in trailer mode); 0 % = rear wheels straight at speed |
+| Stability Assist via Rear Steering (default at spawn) | 1 (0/1) | Mode at spawn when the system is on: 1 = ON + DSC, 0 = ON NO DSC. No effect with DSC OFF |
+
+The trailer stability function has no sliders; its calibration sits in the two hitch parts (chapter 9c).
+
 <details><summary>Suspension, chassis and alignment sliders</summary>
 
 | Slider | Default (range) | Notes |
@@ -70,8 +81,8 @@ Every slider starts at the value the car was developed and tested with. Where a 
 
 ### What changed during development
 
-Round 1 added the two EV pedal zones (ECO PRO then defaulted to 55 %). Round 2 added "E-Machine as Load" and the air-supply sliders. Round 3 brought "EV Creep", the seven LSD sliders and the new ECO PRO pedal map with its 80 % zone. v0.9.0 and v0.9.1 still had German titles; v1.0.0 translated them all but kept every internal variable name, so saved configs keep their values.
+Round 1 added the two EV pedal zones (ECO PRO then defaulted to 55 %). Round 2 added "E-Machine as Load" and the air-supply sliders. Round 3 brought "EV Creep", the seven LSD sliders and the new ECO PRO pedal map with its 80 % zone. v0.9.0 and v0.9.1 still had German titles; v1.0.0 translated them all but kept every internal variable name, so saved configs keep their values. 1.1.0 added the four Rear-Axle Steering sliders. Since the R-STEER selector exists, two of them only set the mode at spawn, and the assist defaults to on (it started as an experimental option, off by default).
 
 ---
 
-[← 11b. Cockpit: instrument cluster, centre screen and controls](11b-Cockpit-instrument-cluster-centre-screen-and-controls) · [12b. Under the hood: data interface, robustness and testing →](12b-Under-the-hood-data-interface-robustness-and-testing)
+[← 11b. Cockpit: instrument cluster, centre screen, display views, control panel and controls](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls) · [12b. Under the hood: data interface, robustness and testing →](12b-Under-the-hood-data-interface-robustness-and-testing)

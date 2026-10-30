@@ -1,4 +1,4 @@
-# 8. Chassis: adaptive dampers, springs and steering
+# 8a. Chassis: adaptive dampers, springs and steering
 
 Press SPORT and the car firms up underneath you in under half a second. The dampers tighten on both axles and the body settles faster after crests. Go back to COMFORT and it breathes over broken tarmac again. Below that, springs, anti-roll bars and steering are reworked for an ETK 800 that now carries a heavy six-cylinder and a ~150 kg battery. I wanted the flat, composed, precise feel of a premium diesel wagon on sport suspension, the kind of car I drive every day.
 
@@ -89,4 +89,4 @@ The settings have not changed since. Late September added the trailer minimum, c
 
 ---
 
-[← 7b. Driving dynamics: limited-slip differential and xAllrad](7b-Driving-dynamics-limited-slip-differential-and-xAllrad) · [9a. Towing: self-leveling, trailer mode and trailer braking →](9a-Towing-self-leveling-trailer-mode-and-trailer-braking)
+[← 7b. Driving dynamics: limited-slip differential and xAllrad](7b-Driving-dynamics-limited-slip-differential-and-xAllrad) · [8b. Chassis: active rear-axle steering →](8b-Chassis-active-rear-axle-steering)

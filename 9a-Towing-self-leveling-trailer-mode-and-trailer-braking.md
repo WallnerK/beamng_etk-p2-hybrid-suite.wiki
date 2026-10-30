@@ -27,7 +27,7 @@ The sensor is the length of the same two springs, averaged left and right so tha
 
 ### Using and tuning it
 
-The part is "ActiveHybrid Self-Leveling Rear Springs", fitted to all seven configurations. You will find the sliders under Tuning > Suspension > Self-Leveling:
+The part is "ActiveHybrid Self-Leveling Rear Springs", fitted to all ten public configurations. You will find the sliders under Tuning > Suspension > Self-Leveling:
 
 | Slider | Default | Range |
 |---|---|---|
@@ -52,8 +52,10 @@ Real cars detect a trailer through the trailer socket and switch to a towing cal
 - **Self-leveling** adds the optional Trailer Mode Lift.
 - **8HP logic:** +250 rpm minimum engine speed after an upshift, +200 rpm on part-load upshift points (less the harder you drive), and a stricter torque check. An upshift only happens if your request fits into a smaller share of the next gear's torque (COMFORT 0.75 → 0.60). The result: later upshifts and fewer hunting shifts under load.
 - **Rear limited-slip differential** (since round 3): TRACK and DRIFT are capped to SPORT, and the slip-hold lock is never used ([chapter 7b](7b-Driving-dynamics-limited-slip-differential-and-xAllrad)).
+- **Trailer stability** (since 1.1.0, with the mod's tow hitches): armed with trailer mode and DSC or DTC (chapter 9c).
+- **Rear-axle steering** (if fitted): the TRAILER map, with the crossover at 40 km/h and at most 1.0° the other way ([chapter 8b](8b-Chassis-active-rear-axle-steering)).
 
-Sailing, EV driving, engine start/stop and DSC stay as they are. There is no trailer sway control. For the dampers and shift points trailer mode only raises minimums, so it never softens the suspension; the one thing it limits is the rear LSD, which stays at SPORT or below.
+Sailing, EV driving, engine start/stop and DSC stay as they are, except while the trailer stability function intervenes. For the dampers and shift points trailer mode only raises minimums, so it never softens the suspension; the one thing it limits is the rear LSD, which stays at SPORT or below.
 
 `Alt+T` or TRAILER in the Actions app overrides the automatic detection at any time, which also helps with a heavy boot. A new trailer clears your override, and a manual ON stays on after unhitching until you turn it off. The tuning slider is Suspension > Adaptive Suspension > "Damping Trailer Mode" (115 %, 80-150 %). With stock rear springs fitted there is no detection, just the manual switch.
 
@@ -63,4 +65,4 @@ In feedback round 2 I noticed that "the trailer does not brake under recuperatio
 
 ---
 
-[← 8. Chassis: adaptive dampers, springs and steering](8-Chassis-adaptive-dampers-springs-and-steering) · [9b. Towing: tow hitches, workshop cargo and trailer air supply →](9b-Towing-tow-hitches-workshop-cargo-and-trailer-air-supply)
+[← 8b. Chassis: active rear-axle steering](8b-Chassis-active-rear-axle-steering) · [9b. Towing: tow hitches, workshop cargo and trailer air supply →](9b-Towing-tow-hitches-workshop-cargo-and-trailer-air-supply)
