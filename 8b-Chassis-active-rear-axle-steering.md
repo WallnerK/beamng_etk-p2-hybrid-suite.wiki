@@ -1,6 +1,6 @@
 # 8b. Chassis: active rear-axle steering
 
-Creep into a tight parking space and the rear wheels steer against the front ones: the wagon turns about 0.6 m tighter and feels shorter than it is. On the motorway they steer a little with the front wheels, so a lane change happens without the tail swinging after it. And when the rear starts to step out, they lean against it before DSC has to brake. All of it comes from one optional part in the stock rear-suspension slot, new in 1.1.0 and the main feature of this update.
+Creep into a tight parking space and the rear wheels steer against the front ones: the wagon turns about 0.6 m tighter and feels shorter than it is. On the motorway they steer a little with the front wheels, so a lane change happens without the tail swinging after it. And when the rear starts to step out, they lean against it before DSC has to brake. All of it comes from one optional part in the stock rear-suspension slot, available since 1.1.0.
 
 ### The idea
 
@@ -46,7 +46,7 @@ The caps are soft: the angle approaches them smoothly instead of hitting a stop.
 
 - **Standstill freeze:** below 1 km/h the rear wheels do not move, full rate from 2 km/h. No tyre wind-up when parked, and the self-leveling's dead band is never disturbed.
 - **Centre:** in P, with the ignition off and while launch control holds (ARMED / READY), the rear wheels return to straight at 3°/s, also at a standstill. During the launch itself (ACTIVE) the target is 0.
-- **ABS or a DSC brake intervention:** the angle may only shrink, never change sign, at most 4°/s, held 0.3 s after the event.
+- **ABS or a DSC brake intervention:** the angle may only shrink, never change sign, at most 4°/s, held 0.3 s after the event. Since 1.2.0 a hard stop keeps this hold until the car stands, because the game's ABS already switches off at about 18 km/h.
 - **Hard braking:** above 30 km/h, brake pedal 0.4 → 0.8 halves the opposite-direction cap (not the angle).
 - **Reverse:** the map runs on |v| (opposite steering helps when reversing into a space) and fades out between 15 and 20 km/h.
 - **Slide confirmation and fade:** above 15 km/h the feed-forward fades out when the yaw rate exceeds the reference by more than a margin (DSC 0.25 / DTC 0.35 rad/s), or when a confirmed slide (that yaw excess, or a body slip angle above 0.065 rad with the oversteer sign) comes with counter-steering or with a feed-forward angle that points against the yaw. It returns over about a second once the slide is over. A drift then behaves like on the car without the system.
@@ -83,7 +83,7 @@ DTC counts as "DSC on"; only DSC OFF switches the system off, and the selection 
 
 ### Trailer mode and trailer stability
 
-With trailer mode on or a trailer coupled, the TRAILER map takes over: crossover at 40 km/h, at most 1.0° the other way, more same-direction steering at speed (up to k +0.15) and slower rates. The trailer stability function (chapter 9c) uses the rear axle as a third share on top of feed-forward and assist: up to 1.0°, only in ON + DSC, from 45 km/h and after a positive direction check. The rear steering stays the only writer of its actuator; the trailer function only sends a request. In ON NO DSC the rear wheels go straight during the trailer function's brake stages, and with OFF it works with brakes and torque alone.
+With trailer mode on or a trailer coupled, the TRAILER map takes over: crossover at 40 km/h, at most 1.0° the other way, more same-direction steering at speed (up to k +0.15) and slower rates. The trailer stability function ([chapter 9c](9c-Towing-trailer-stability)) uses the rear axle as a third share on top of feed-forward and assist: up to 1.0°, only in ON + DSC, from 45 km/h and after a positive direction check. The rear steering stays the only writer of its actuator; the trailer function only sends a request. In ON NO DSC the rear wheels go straight during the trailer function's brake stages, and with OFF it works with brakes and torque alone.
 
 ### Faults: when in doubt, centre
 
@@ -99,10 +99,10 @@ Zero is the car without the system, which every other test covers, and the limit
 ### Using and tuning it
 
 - **Part:** Rear Suspension > "Independent Rear Suspension with Active Rear-Axle Steering (ActiveHybrid)". It fits every ETK 800 wagon and sedan body, including the stock configs, where it runs the COMFORT map. Stock configs with the wide rear axle get a narrower rear track with it, because the part is a copy of the standard axle.
-- **Models with the part fitted:** 40e Perf. xAllrad Rear Steer, 35d Perf. xAllrad Rear Steer and 35d Perf. xAllrad Hauling, all in ON + DSC.
-- **Selector:** row R-STEER in the Actions app, or tab CHASSIS of the control panel on the centre screen ([chapter 11b](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls)). There is no key. With DSC OFF the cells dim and their tooltips end in "inactive while DSC OFF".
+- **Models with the part fitted:** the Rear Steer, Hauling, Offroad and Plus models, each as 40e and 35d, all in ON + DSC.
+- **Selector:** row R-STEER in the Actions app, tab CHASSIS of the control panel on the centre screen, or the radial menu ([chapter 11b](11b-Cockpit-instrument-cluster-centre-screen-display-views-control-panel-and-controls)). There is no key. With DSC OFF the cells dim and their tooltips end in "inactive while DSC OFF".
 - **Sliders:** Tuning > Chassis > Rear-Axle Steering ([chapter 12a](12a-Under-the-hood-tuning-reference)). "Max. Rear Steering Angle" ends at 3.0° because the map caps there; a higher slider value would do nothing.
-- **Display:** the selector itself and the REAR STEER line on the centre screen's trailer page. There is deliberately no HUD chip; the HUD chip row is full.
+- **Display:** the selector itself and the REAR STEER line on the centre screen's trailer and offroad pages. There is deliberately no HUD chip; the HUD chip row is full.
 
 ### What changed during development
 
@@ -111,9 +111,10 @@ Zero is the car without the system, which every other test covers, and the limit
 - **First drives:** my first drive with the 40e Perf. xAllrad on Italy: "works", and the assist, then still an experimental tuning option, "works very well". It became the default, two selector models got the part, and I asked for a selector in the Actions app with OFF / ON + DSC / ON NO DSC and "DSC OFF switches it off".
 - **Trailer mode:** in the first in-game session of the trailer stability function the direction check never confirmed in the TRAILER map (0.42° of rear steer at the check speed against a fixed 1.0° threshold), so after every reload with a trailer there was no assist and no trailer share. The threshold is relative now (at least 0.3° and 80 % of the target, after 0.5 s of settling). Re-checked in game: confirmed 3.57 s after turn-in in trailer mode, with and without a trailer.
 - **Models:** when the Hauling model arrived, the 35d Perf. xAllrad Rear Steer lost its tow hitch (1930 → 1886 kg); the trailer work went to the Hauling model.
+- **1.2.0:** five more models have the part. In a full stop with ABS the rear wheels could steer out again by up to 0.09° near the end; the hold described above ends that.
 
 **Known limits:** the turning-circle and yaw numbers in this chapter are calculated from the single-track model and the game's code, not measured on a test track; my test drives confirm the behaviour, not the numbers. The actuators' deformation in a crash is not monitored beyond a broken link.
 
 ---
 
-[← 8a. Chassis: adaptive dampers, springs and steering](8a-Chassis-adaptive-dampers-springs-and-steering) · [9a. Towing: self-leveling, trailer mode and trailer braking →](9a-Towing-self-leveling-trailer-mode-and-trailer-braking)
+[← 8a. Chassis: adaptive dampers, springs and steering](8a-Chassis-adaptive-dampers-springs-and-steering) · [8c. Chassis: offroad level, underbody protection and hill descent control →](8c-Chassis-offroad-level-underbody-protection-and-hill-descent-control)

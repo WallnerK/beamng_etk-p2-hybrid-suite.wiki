@@ -19,9 +19,14 @@ Every slider starts at the value the car was developed and tested with. Where a 
 | Converter Lock-Up Speed | 1200 rpm (700-2500) | With the engine coupled: turbine speed at which the lock-up clutch is fully closed; it opens again 350 rpm lower, but never below 1.3 times idle (35d: about 910 rpm). With the engine off, fixed 800 / 500 rpm apply. The 35d lines ship with 1000, the 40e Performance with 1300 |
 | Shift Map Offset (8HP logic) | 0 (-300 to +400 rpm) | Moves all part-load shift points; negative = lower revs, protection limits stay |
 | Driving Style Adaptation (8HP logic) | 100 % (0-150 %) | 0 % = fixed shift maps, 150 % = reacts more strongly to a sporty style |
-| Downshift / Upshift RPM (Part Load) | 1100 / 1900 rpm | Fallback only, used when the 8HP logic is not active |
+| Downshift / Upshift RPM (Part Load) | 1100 / 1900 rpm | Fallback only, used when the shift logic is not active |
 | Launch Control: E-Machine as Load (0 = Off, 1 = On, 2 = Gasoline Only) | 1 | 1 = engine at full load against the brakes while the e-machine absorbs the surplus as a generator, so boost builds; 2 = generator load on petrol engines only; 0 = engine throttled to the holding limit |
 | Startup Drive Mode (0 = xAllrad AWD, 1 = 2WD Rear) | 0 | xAllrad configs only; switch in game with `Alt+W` |
+| Startup Driving Experience (0 = COMFORT, 1 = ECO PRO, 2 = SPORT) | 0 | Start-Up Modes (new in 1.2.0): the Driving Experience of a freshly spawned car |
+| Startup EV Mode (0 = AUTO EV, 1 = MAX EV, 2 = BATTERY CONTROL) | 0 | The same for the EV mode |
+| Startup Recuperation Level (0 = OFF, 1 = LOW, 2 = MED, 3 = HIGH) | 2 | The same for recuperation; SPORT uses its own level ([chapter 4a](4a-Sailing-and-recuperation-sailing-and-the-four-levels)) |
+
+The three start-up sliders only count when the car is spawned or when you change them. A reset keeps the modes you are driving in, and so does a reload of the same configuration.
 
 **Chassis > Rear-Axle Steering** (only with the rear-axle steering part, [chapter 8b](8b-Chassis-active-rear-axle-steering)):
 
@@ -32,7 +37,7 @@ Every slider starts at the value the car was developed and tested with. Where a 
 | Same-Direction Steering at Speed | 100 % (0-150 %) | Scales the same-direction steering above about 60 km/h (40 km/h in trailer mode); 0 % = rear wheels straight at speed |
 | Stability Assist via Rear Steering (default at spawn) | 1 (0/1) | Mode at spawn when the system is on: 1 = ON + DSC, 0 = ON NO DSC. No effect with DSC OFF |
 
-The trailer stability function has no sliders; its calibration sits in the two hitch parts (chapter 9c).
+The trailer stability function has no sliders; its calibration sits in the two hitch parts ([chapter 9c](9c-Towing-trailer-stability)).
 
 <details><summary>Suspension, chassis and alignment sliders</summary>
 
@@ -48,6 +53,8 @@ The trailer stability function has no sliders; its calibration sits in the two h
 | Max. Leveling Lift | 0.055 m (0-0.060) | Covers about 250-270 kg in the boot |
 | Trailer Mode Lift | 0 m (0-0.020) | Extra rear lift in trailer mode |
 | Leveling Rate at Standstill | 4 mm/s (1-10) | Fixed 1 mm/s while driving |
+| Offroad Level Lift | 0 m (0-0.075) | New in 1.2.0; the Offroad and Plus models ship with 0.065. 0 = no offroad level ([chapter 8c](8c-Chassis-offroad-level-underbody-protection-and-hill-descent-control)) |
+| Rebound Travel | 0.08 m (0.08-0.10) | New in 1.2.0; the Offroad and Plus models ship with 0.10 |
 | Steering Wheel Angle to Full Lock | 450° (380-540) | Stock 510°; lower = more direct |
 | Fuel Volume / Battery SOC | 50 l / 80 % | Spawn values, restored by a reset |
 | Toe Adjust, Toe Left/Right Trim | stock sliders | The configs ship 0.9993 toe instead of 0.9997 |
@@ -81,7 +88,7 @@ The trailer stability function has no sliders; its calibration sits in the two h
 
 ### What changed during development
 
-Round 1 added the two EV pedal zones (ECO PRO then defaulted to 55 %). Round 2 added "E-Machine as Load" and the air-supply sliders. Round 3 brought "EV Creep", the seven LSD sliders and the new ECO PRO pedal map with its 80 % zone. v0.9.0 and v0.9.1 still had German titles; v1.0.0 translated them all but kept every internal variable name, so saved configs keep their values. 1.1.0 added the four Rear-Axle Steering sliders. Since the R-STEER selector exists, two of them only set the mode at spawn, and the assist defaults to on (it started as an experimental option, off by default).
+My first test drives added the two EV pedal zones (ECO PRO then defaulted to 55 %). The second round added "E-Machine as Load" and the air-supply sliders. The third brought "EV Creep", the seven LSD sliders and the new ECO PRO pedal map with its 80 % zone. v0.9.0 and v0.9.1 still had German titles; v1.0.0 translated them all but kept every internal variable name, so saved configs keep their values. 1.1.0 added the four Rear-Axle Steering sliders. Since the R-STEER selector exists, two of them only set the mode at spawn, and the assist defaults to on (it started as an experimental option, off by default). 1.2.0 added the three start-up modes, the offroad level lift and the rebound travel.
 
 ---
 

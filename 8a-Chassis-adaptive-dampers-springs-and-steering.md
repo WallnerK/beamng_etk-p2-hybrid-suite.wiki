@@ -50,7 +50,7 @@ With a trailer hitched or trailer mode on, the dampers never drop below 115 %, a
 
 The front spring matches ttSport (+15 %). The rear is 12 % stiffer than stock to carry the ~106 kg of battery over the rear axle. Those are the rates that keep both natural frequencies at stock. Preload does the rest: the mod calculates it from the extra weight per wheel (610 N front, 515 N rear) and whatever spring rate you set. If you change the rate, the ride height stays where it was.
 
-The dampers sit between stock and ttSport, with a smaller step at the rear (+25 % bump / +13 % rebound, compared with +33 % / +16 % at the front). The rear also keeps the stock 80 mm of rebound travel (ttSport: 60 mm), so the inside rear wheel stays on the road longer out of a corner. The soft bump stops engage later, as on ttSport (front after 60 mm instead of 45, rear 35 instead of 25), so the 10 mm lowering does not use up travel before the bump stops.
+The dampers sit between stock and ttSport, with a smaller step at the rear (+25 % bump / +13 % rebound, compared with +33 % / +16 % at the front). The rear also keeps the stock 80 mm of rebound travel (ttSport: 60 mm; 100 mm on the models with the offroad level, [chapter 8c](8c-Chassis-offroad-level-underbody-protection-and-hill-descent-control)), so the inside rear wheel stays on the road longer out of a corner. The soft bump stops engage later, as on ttSport (front after 60 mm instead of 45, rear 35 instead of 25), so the 10 mm lowering does not use up travel before the bump stops.
 
 The anti-roll bars (N/m at the end links, as on the base-game race bars) change the most, and they are the one place where the balance moves on purpose. The front bar goes from 27 to 29 mm (+33 %), the most direct way to cut roll without making bumps harsher. The very soft stock rear bar grows from 14 to 16 mm for crisper turn-in. In torsion stiffness, the front-to-rear ratio falls from 8.05 to 6.27. ttSport goes all the way to 4.28, a jump that would loosen the rear on lift-off.
 
@@ -83,7 +83,7 @@ Every config also gets the base game's Adaptive Power Steering. It is light at p
 
 Until mid-August the hybrid ran on the stock chassis and steering. With the extra weight it rolled and floated, and roll was what bothered me most. One update on 16 August 2026 brought everything in this chapter: dedicated springs, dampers and bars, the −10 mm ride height, the damper coupling with its ramp, the quicker steering, the alignment trim and adaptive power steering as standard.
 
-The settings have not changed since. Late September added the trailer minimum, coordinated with the self-leveling. QA test T27 checks that the dampers reach at least 115 % within a second, that SPORT stays at 140 % and that they drop back to 90 % once trailer mode is off.
+The settings have not changed since. Late September added the trailer minimum, coordinated with the self-leveling. An automated test checks that the dampers reach at least 115 % within a second, that SPORT stays at 140 % and that they drop back to 90 % once trailer mode is off.
 
 **Known limits:** the dampers switch by mode only and do not actively control body motion between steps. Springs and anti-roll bars are fixed. The values come from natural-frequency and balance calculations plus a lot of driving, not from measurements on the real car.
 

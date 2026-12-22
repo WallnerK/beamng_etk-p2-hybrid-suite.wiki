@@ -61,7 +61,7 @@ That is what keeps slaloms, steering pulses and ruts from looking like sway.
 - **A watchdog** turns 20 s in stage 2 or 3 into a stage 3 if the trailer is still swinging, or otherwise suspends the function for 60 s.
 - **Deliberately left alone:** a small swing below every threshold that dies by itself. I did not want a permanent damping stage that works all the time.
 
-The rear-steer share only goes out in R-STEER ON + DSC and after a positive direction check of the rear steering ([chapter 8b](8b-Chassis-active-rear-axle-steering)). It leads the request by 0.12 s for the actuator's lag. A sign check compares the measured share with the delayed request; if they disagree, the share is off until the next reset ("Trailer stability: limited function"), and brakes and torque carry on. In ON NO DSC the rear wheels go straight during the brake stages; with OFF or without the part the function uses brakes and torque only. Stages 2, 3 and K2 report themselves to the game's stability control as an intervention, so the DSC lamp lights, the 8HP logic holds its upshift and the rear steering knows the car belongs to the stability control.
+The rear-steer share only goes out in R-STEER ON + DSC and after a positive direction check of the rear steering ([chapter 8b](8b-Chassis-active-rear-axle-steering)). It leads the request by 0.12 s for the actuator's lag. A sign check compares the measured share with the delayed request; if they disagree, the share is off until the next reset ("Trailer stability: limited function"), and brakes and torque carry on. In ON NO DSC the rear wheels go straight during the brake stages; with OFF or without the part the function uses brakes and torque only. Stages 2, 3 and K2 report themselves to the game's stability control as an intervention, so the DSC lamp lights, the shift logic holds its upshift and the rear steering knows the car belongs to the stability control.
 
 ### Corner pre-braking K1 / K2 (DSC only)
 
@@ -117,7 +117,7 @@ With a 1.1.0 pre-release I drove the Hauling model with a 2.9-tonne cargo traile
 | 10 | In a settled bend K2 and K1 ended on the model, not on the measured lateral acceleration; the floor cap of 1.5 kept the 2.9-tonne trailer out of K2 in a bend that was really too fast | Settled bend: the measured lateral acceleration decides; cap 1.7 |
 | 11 | After a late K2 in a long bend, K1 gave back only the torque from the turn-in (87 Nm instead of 400 requested) | The cap is reset at every K2; in a settled K1 it rises at 150 Nm/s towards my request while the combination is still losing speed |
 
-I measured corrections 1-6, and then 1-9, with the same scripted manoeuvres before and after (caravan and the 2.9-tonne trailer, identical steering inputs): the slippery-road memory fired 12 times before and never after; K2 per turn-in fell from 0.44-0.87 s to 0.25-0.31 s and the speed lost over all runs from 63.5 to 32.3 km/h; after unwinding, K1 ended 0.35-0.37 s instead of 0.73-0.84 s after the steering started back; the lamp tail fell from 1.0 to 0.3 s; "Reduce speed" messages went from 9 to 5 to 2, only in bends really above the budget; real sway was damped exactly as before (stage 2, calm after 2.8 s, −5 km/h, 1.4-1.6° of articulation). Corrections 10 and 11 came out of that final run; they are checked offline and in the QA suite on BeamNG.drive 0.40.3, not yet on a long drive.
+I measured corrections 1-6, and then 1-9, with the same scripted manoeuvres before and after (caravan and the 2.9-tonne trailer, identical steering inputs): the slippery-road memory fired 12 times before and never after; K2 per turn-in fell from 0.44-0.87 s to 0.25-0.31 s and the speed lost over all runs from 63.5 to 32.3 km/h; after unwinding, K1 ended 0.35-0.37 s instead of 0.73-0.84 s after the steering started back; the lamp tail fell from 1.0 to 0.3 s; "Reduce speed" messages went from 9 to 5 to 2, only in bends really above the budget; real sway was damped exactly as before (stage 2, calm after 2.8 s, −5 km/h, 1.4-1.6° of articulation). Corrections 10 and 11 came out of that final run; they are checked offline and in the automated tests on BeamNG.drive 0.40.3, not yet on a long drive.
 
 What is left of "too sensitive" is a short K2 on every brisk turn-in, 0.27-0.33 s with a lamp of 0.7-0.8 s. It is the price of braking early enough when a bend really is too fast, and I keep it for now.
 
@@ -133,11 +133,11 @@ What is left of "too sensitive" is a short K2 on every brisk turn-in, 0.27-0.33 
 
 ### Using and tuning it
 
-1. Fit either hitch, or take the 35d Perf. xAllrad Hauling, which has the HD hitch, the trunk compressor and the rear-axle steering.
+1. Fit either hitch, or take a Hauling model (40e or 35d), which has the HD hitch, the trunk compressor and the rear-axle steering. The Plus models have the HD hitch too.
 2. Couple the trailer with `L`. Trailer mode switches on, the centre screen shows the trailer page, and the function is armed from 55 km/h.
 3. Drive. Stage 1 and K1 are silent; a lit DSC lamp means a brake stage.
 
-There are no sliders. Modders find the calibration in the calibration section of the two hitch parts; the hidden variable `$etk854_tsa_enable` only exists for development. QA test T36 runs the whole chain with the stock caravan.
+There are no sliders. Modders find the calibration in the calibration section of the two hitch parts; the hidden variable `$etk854_tsa_enable` only exists for development. An automated test runs the whole chain with the stock caravan.
 
 **Known limits:**
 

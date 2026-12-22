@@ -8,15 +8,19 @@ The old code had no torque limiter. Every step in the torque ceiling (a gear cha
 
 Now exactly one place shapes the drive torque. The total rises and falls with a limited rate and jerk and reaches its target without overshoot. Behind that total the coordinator splits the work and gives the engine exactly the throttle for its share, through a numerical inverse of the stock engine torque model (curve, boost, throttle map, friction). The pedal means torque.
 
-| Mode | Rise | Fall | Jerk |
-|---|---|---|---|
-| COMFORT | 1100 x (1 + 1.2 S) Nm/s | 1800 Nm/s | 10000 x (1 + 1.2 S) Nm/s² |
-| ECO PRO | 750 x (1 + 0.8 S) Nm/s | 1500 Nm/s | 6000 x (1 + 0.8 S) Nm/s² |
-| SPORT | 3500 Nm/s | 4000 Nm/s | 40000 Nm/s² |
+| Mode | Rise | Fall | Fall, pedal released | Jerk |
+|---|---|---|---|---|
+| COMFORT | 1100 x (1 + 1.2 S) Nm/s | 1800 Nm/s | 6000 Nm/s | 10000 x (1 + 1.2 S) Nm/s² |
+| ECO PRO | 750 x (1 + 0.8 S) Nm/s | 1500 Nm/s | 5000 Nm/s | 6000 x (1 + 0.8 S) Nm/s² |
+| SPORT | 3500 Nm/s | 4000 Nm/s | 8000 Nm/s | 40000 Nm/s² |
 
 S is the sportiness index (0-1). In COMFORT, 0 to 680 Nm takes ~0.75 s when you drive calmly and ~0.4 s when you drive hard; a held kickdown rises at no less than 2500 Nm/s. Below 25 Nm the rise slows further to take up driveline lash gently.
 
-On lift-off the engine follows the ramp down and cuts fuel only once the total is gone. Before that fix a B58 tip-out at 68 km/h dropped the shaft torque from 471 to 187 Nm within 0.1 s; now it steps 426 / 392 / 314 / 221 / 128 / 52 / -12 Nm in 0.1 s intervals. With the engine coupled on the overrun, its drag is subtracted from the recuperation, so coasting feels the same whether the K0 is closed or not.
+On lift-off the engine follows the ramp down and cuts fuel only once the total is gone. Before that fix a 40e tip-out at 68 km/h dropped the shaft torque from 471 to 187 Nm within 0.1 s; after it the torque came down in even steps.
+
+That ramp turned out to be too gentle. On my own drives the car kept accelerating after I had lifted. From full torque the normal fall rate took 0.3-0.65 s, and a lift in the middle of a build-up let the torque rise for another 0.1-0.4 s. Since 1.2.0 a request below the current torque ends the rise at once, and a released pedal (2 % or less) has its own fast ramp. From 950 Nm the torque is gone after a calculated 0.18 s in COMFORT, 0.22 s in ECO PRO and 0.13 s in SPORT, instead of 0.63, 0.80 and 0.30 s. In the game it was gone after 0.12-0.22 s in all nine test cases. Easing off only partly still uses the normal ramp. The second half of that complaint, the push during the upshift that follows, is in [chapter 6b](6b-8-speed-shift-program-shift-quality-kickdown-and-the-hybrid-in-the-loop).
+
+With the engine coupled on the overrun, its drag is subtracted from the recuperation, so coasting feels the same whether the K0 is closed or not.
 
 How the coordinator splits the total between engine and e-machine in each Driving Experience is described in [chapter 2b](2b-Operating-strategy-EV-modes-torque-split-creep-and-consumption); in COMFORT the engine's share rises at 400 x (1 + 1.5 S) Nm/s.
 
@@ -55,12 +59,13 @@ Nothing to set: the Driving Experience picks the torque rates and the stop behav
 
 - **Sequencer, coordinator and fill loop** arrived together, replacing the one-frame start and the e-machine-first/engine-first switch: the 382 Nm hole became a 53 Nm dip, the peak torque rate fell from 8528 to 776 Nm/s (different runs, so read them as orders of magnitude).
 - **The stop logic** went from "2 s since the last transition" (engine off 50 ms after a lift, even after hard driving) to a sportiness-scaled hold, then to spending that hold decoupled (LOW coasting fell to 0.74 m/s² including rolling and air resistance).
-- **Feedback rounds:** round 1 added the lift rule and the decoupled idle only when really sporty; round 2 capped the coupled hold at speed at 2 s after a single kickdown had kept the engine coupled for about 12 s; round 3 took the decoupled idle out of ECO PRO ([chapter 2a](2a-Operating-strategy-two-mode-axes-engine-start-and-stop)).
-- **Round 3, brake and throttle together:** with the car held on the brake and the throttle pressed, a starter start let it creep at 2.75 km/h; there the rev-match now never runs ahead of the shaft. Offline the converter load peak fell from 2.56 x to 1.00 x its limit; the in-game re-check is pending.
+- **Test drives:** the first round added the lift rule and the decoupled idle only when really sporty; the second capped the coupled hold at speed at 2 s after a single kickdown had kept the engine coupled for about 12 s; the third took the decoupled idle out of ECO PRO ([chapter 2a](2a-Operating-strategy-two-mode-axes-engine-start-and-stop)).
+- **Test drives, round 3, brake and throttle together:** with the car held on the brake and the throttle pressed, a starter start let it creep at 2.75 km/h; there the rev-match now never runs ahead of the shaft. Offline the converter load peak fell from 2.56 x to 1.00 x its limit; the in-game re-check is pending.
+- **1.2.0:** own torque ramp for a released pedal (above).
 
 **Known limits:**
 
-- A K0 start needs a rolling car and a spare e-machine. B58 tip-ins to 60-65 % pedal start via the starter after ~1.0-1.15 s, because the e-machine is saturated by then; a 35d Performance kickdown out of brisk electric driving can fall back to the starter too. No jolt, just a later engine.
+- A K0 start needs a rolling car and a spare e-machine. 40e tip-ins to 60-65 % pedal start via the starter after ~1.0-1.15 s, because the e-machine is saturated by then; a 35d Performance kickdown out of brisk electric driving can fall back to the starter too. No jolt, just a later engine.
 - A kickdown out of EV must first rev the engine to 4000-5000 rpm: the clutch locks after about 0.9-1.0 s with a K0 start and about 1.1 s with the starter, and until then only the e-machine drives. With no spare torque to fill, the crank briefly lowers the shaft torque.
 - Many K0 starts in quick succession can exhaust the 60 kJ heat estimate (an estimate, not a clutch temperature model), and the starter takes over.
 - In ECO PRO the engine never idles decoupled: it is released right after a lift (after a brisk stretch at the latest 0.8 s later, above 100 km/h after 1.5 s), so accelerating again once it has spun down needs a new start (K0 or starter) instead of a REFIRE.
